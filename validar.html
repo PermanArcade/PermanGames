@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Validar puzles · PermanGames</title>
+  <link rel="icon" href="recursos/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    .panel { padding: 1.4rem; }
+    h1 { margin-block: 1rem; }
+    li { padding-block: .35rem; }
+    .fallo { color: var(--mal); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="paisaje"></div>
+  <main>
+    <h1>Validar puzles</h1>
+    <div class="panel"><p id="resumen" role="status">Comprobando…</p><ul id="lista"></ul></div>
+  </main>
+  <script src="js/nucleo.js"></script>
+  <script src="js/config.js"></script>
+  <script src="datos/catalogo.js"></script>
+  <script src="datos/dificultades.js"></script>
+  <script src="js/validar.js"></script>
+</body>
+</html>

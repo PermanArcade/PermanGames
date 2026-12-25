@@ -1,0 +1,16 @@
+.bri-lienzo {
+  display: block; width: 100%; max-height: calc(100vh - 7rem); touch-action: none; cursor: pointer;
+  border-radius: 12px; background: linear-gradient(#a5e9fd, #55c9f2);
+}
+.bri-guia { stroke: #fff; stroke-width: .5; stroke-dasharray: .1 1.6; stroke-linecap: round; }
+.bri-puente { fill: none; stroke: var(--linea-fuerte); stroke-width: 1; }
+.bri-puente.mal { stroke: var(--mal); }
+.bri-fantasma { stroke: var(--agua); stroke-width: 1.4; opacity: .5; }
+.bri-isla circle { fill: #fff; stroke: var(--linea-fuerte); stroke-width: .55; }
+.bri-brillo { fill: #fff; opacity: .5; }
+.bri-isla text { font-size: 4.6px; font-weight: 700; text-anchor: middle; fill: var(--tinta); }
+.bri-isla.lista circle { fill: #c4f07a; stroke: var(--hoja); }
+.bri-isla.pasada circle { fill: var(--mal-claro); stroke: var(--mal); }
+.bri-isla.pasada text { fill: var(--mal); }
+.bri-isla.elegida circle { stroke: #f07800; stroke-width: 1.1; }
+.terminada .bri-lienzo { cursor: default; }

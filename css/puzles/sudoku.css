@@ -1,0 +1,30 @@
+.sdk-rejilla {
+  display: grid; grid-template-columns: repeat(9, 1fr);
+  border: 2px solid var(--linea-fuerte); border-radius: 10px; overflow: hidden; background: #fff;
+}
+.sdk-casilla {
+  display: grid; place-items: center; aspect-ratio: 1; min-width: 0;
+  border: 0 solid var(--linea); border-width: 0 1px 1px 0;
+  font-size: 6.2cqw; line-height: 1; color: var(--agua-oscura);
+  cursor: pointer; touch-action: manipulation;
+}
+.sdk-casilla:nth-child(3n) { border-right: 2px solid var(--linea-fuerte); }
+.sdk-casilla:nth-child(9n) { border-right: 0; }
+.sdk-casilla:nth-child(n+19):nth-child(-n+27),
+.sdk-casilla:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--linea-fuerte); }
+.sdk-casilla:nth-child(n+73) { border-bottom: 0; }
+.sdk-casilla.fija { font-weight: 700; color: var(--tinta); }
+.sdk-casilla.vecina { background: #e9f8ff; }
+.sdk-casilla.igual { background: #bdeaff; }
+.sdk-casilla.elegida { background: #8fdcff; box-shadow: inset 0 0 0 2px var(--agua); }
+.sdk-casilla.mal { color: var(--mal); background: var(--mal-claro); }
+.terminada .sdk-casilla { cursor: default; background: #f3fde6; }
+.sdk-notas {
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  width: 100%; height: 100%; padding: 4%;
+}
+.sdk-notas i { display: grid; place-items: center; font-style: normal; font-size: 2.6cqw; color: var(--tinta-suave); }
+.sdk-teclas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.sdk-teclas .boton { font-size: 1.3rem; padding: 0; }
+.sdk-teclas .agotada { opacity: .4; }
+@media (max-width: 859px) { .sdk-teclas { grid-template-columns: repeat(9, 1fr); gap: .25rem; } }

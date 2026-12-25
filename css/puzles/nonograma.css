@@ -1,0 +1,31 @@
+/* La casilla se ajusta al hueco disponible contando también las pistas */
+.non-rejilla {
+  --celda: min(calc((100cqw - 6px) / (var(--cols) + var(--pistas-f) * .6 + .3)), calc((100vh - 9rem) / (var(--filas) + var(--pistas-c) * .72 + .3)), 52px);
+  display: grid; width: max-content; margin-inline: auto;
+  grid-template-columns: calc(var(--celda) * (var(--pistas-f) * .6 + .3)) repeat(var(--cols), var(--celda));
+  grid-template-rows: calc(var(--celda) * (var(--pistas-c) * .72 + .3)) repeat(var(--filas), var(--celda));
+  font-size: calc(var(--celda) * .5); touch-action: none; cursor: pointer;
+}
+.non-pista { display: flex; font-weight: 700; line-height: 1; cursor: default; }
+.non-arriba { flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 12%; background: linear-gradient(transparent, #d2f3ff); }
+.non-arriba span { height: calc(var(--celda) * .7); display: grid; place-items: center; }
+.non-lado { justify-content: flex-end; align-items: center; padding-right: calc(var(--celda) * .1); background: linear-gradient(90deg, transparent, #d2f3ff); }
+.non-lado span { width: calc(var(--celda) * .58); text-align: center; }
+.non-pista.lista { color: #2f7d1c; font-weight: 400; }
+.non-celda {
+  position: relative; background: #fff;
+  border: 0 solid var(--linea); border-width: 1px 0 0 1px;
+}
+.non-rejilla .corte-c { border-left: 2px solid var(--linea-fuerte); }
+.non-rejilla .corte-f { border-top: 2px solid var(--linea-fuerte); }
+.non-rejilla .fin-c { border-right: 2px solid var(--linea-fuerte); }
+.non-rejilla .fin-f { border-bottom: 2px solid var(--linea-fuerte); }
+.non-pista.corte-c, .non-pista.corte-f { border-color: transparent !important; }
+.non-celda::before { content: ""; position: absolute; inset: 1.5px; border-radius: 4px; }
+.non-celda.pintada::before { background: linear-gradient(#3dbdf7, #0a86d4 49%, #0070bf 51%, #0c90de); }
+.non-celda.marcada::before { content: "×"; display: grid; place-items: center; font-size: 1.5em; line-height: 1; color: #5b93b5; }
+.non-celda.cursor { box-shadow: inset 0 0 0 3px #f07800; z-index: 1; }
+.non-celda.mal { background: #f6aaa3; }
+.non-celda.mal.pintada::before { background: var(--mal); }
+@media (hover: hover) { .partida:not(.terminada) .non-celda:hover { background: var(--agua-clara); } }
+.terminada .non-rejilla { cursor: default; }

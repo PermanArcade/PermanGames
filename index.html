@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PermanGames</title>
+  <meta name="description" content="Puzles de lógica interactivos para resolver en la web: sudoku, laberintos, nonogramas, bridges y connect.">
+  <meta name="theme-color" content="#3695e7">
+  <link rel="icon" href="recursos/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="paisaje" aria-hidden="true">
+    <svg class="nube nube-1" viewBox="0 -30 320 160"><use href="#nube"/></svg>
+    <svg class="nube nube-2" viewBox="0 -30 320 160"><use href="#nube"/></svg>
+    <svg class="orilla" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="cesped" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a4e83a"/><stop offset=".5" stop-color="#58bd22"/><stop offset="1" stop-color="#2c9320"/>
+        </linearGradient>
+        <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3fd4f7"/><stop offset=".35" stop-color="#0db3e8"/><stop offset="1" stop-color="#0277c4"/>
+        </linearGradient>
+        <linearGradient id="vapor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#dff4ff" stop-opacity=".55"/>
+        </linearGradient>
+        <g id="nube" fill="url(#vapor)"><path d="M40 118a32 32 0 0 1-4-63 44 44 0 0 1 62-31 58 58 0 0 1 104 8 40 40 0 0 1 58 27 30 30 0 0 1 18 59Z"/></g>
+      </defs>
+      <path fill="url(#cesped)" d="M0 70C280 0 560 10 860 70S1280 120 1440 80V320H0Z"/>
+      <path fill="url(#agua)" d="M0 150C300 190 560 170 860 120S1260 60 1440 100V320H0Z"/>
+      <path fill="none" stroke="#d8f8ff" stroke-width="5" opacity=".85" d="M0 150C300 190 560 170 860 120S1260 60 1440 100"/>
+      <g fill="none" stroke="#c4f3ff" stroke-width="4" stroke-linecap="round" opacity=".4">
+        <path d="M60 205c120 22 220 22 330 8M520 212c130-4 230-24 340-48M960 160c110-26 200-34 300-28"/>
+        <path d="M210 262c150 16 260 8 380-8M780 236c140-26 250-44 380-42M1230 190c60-2 100 2 160 12"/>
+      </g>
+    </svg>
+    <i class="burbuja burbuja-1"></i><i class="burbuja burbuja-2"></i><i class="burbuja burbuja-3"></i>
+  </div>
+
+  <header class="barra" id="barra"></header>
+  <main id="vista" tabindex="-1">
+    <noscript><p class="panel">Necesitas activar JavaScript para jugar.</p></noscript>
+  </main>
+
+  <!-- Los tipos de puzle y los tomos se cargan solos a partir de config.js y catalogo.js -->
+  <script src="js/nucleo.js"></script>
+  <script src="js/config.js"></script>
+  <script src="datos/catalogo.js"></script>
+  <script src="datos/dificultades.js"></script>
+  <script src="js/partida.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
