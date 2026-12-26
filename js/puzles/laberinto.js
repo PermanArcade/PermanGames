@@ -48,16 +48,9 @@
 
   PG.registrarTipo({
     id: "laberinto",
-    nombre: "Laberinto",
-    descripcion: "Traza el camino desde la entrada hasta la salida.",
     color: "#3aa51c",
     icono: `<path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
       d="M20 9H12a3 3 0 0 0-3 3v24a3 3 0 0 0 3 3h16M28 9h8a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3M18 18v12h12M30 9v12h-5"/>`,
-    reglas: [
-      "Lleva el camino desde el punto verde hasta la bandera.",
-      "Arrastra por los pasillos o toca una casilla en línea recta. También puedes usar las flechas.",
-      "Para retroceder, vuelve sobre tus pasos o toca cualquier punto del camino."
-    ],
 
     estadoInicial: (datos) => ({ camino: [leer(datos).inicio] }),
     resuelto: (datos, { camino }) => camino[camino.length - 1] === leer(datos).meta,
@@ -94,7 +87,7 @@
       const cabeza = svg("circle", { class: "lab-cabeza", r: 2.6 });
       const lienzo = svg("svg", {
         class: "lab-lienzo", viewBox: `-1 -1 ${lab.cols * 10 + 2} ${lab.filas * 10 + 2}`,
-        role: "img", "aria-label": `Laberinto de ${lab.filas} por ${lab.cols} casillas`
+        role: "img", "aria-label": PG.t("laberinto.tablero", lab.filas, lab.cols)
       },
         svg("circle", { class: "lab-entrada", cx: ex, cy: ey, r: 3.4 }),
         trazo,
@@ -108,8 +101,8 @@
         class: `boton lab-${t}`, type: "button", "aria-label": nombre, onclick: () => mover(t)
       }, simbolo);
       ctx.controles.append(el("div", { class: "lab-cruceta" },
-        cruz("ArrowUp", "Arriba", "↑"), cruz("ArrowLeft", "Izquierda", "←"),
-        cruz("ArrowDown", "Abajo", "↓"), cruz("ArrowRight", "Derecha", "→")));
+        cruz("ArrowUp", PG.t("laberinto.arriba"), "↑"), cruz("ArrowLeft", PG.t("laberinto.izquierda"), "←"),
+        cruz("ArrowDown", PG.t("laberinto.abajo"), "↓"), cruz("ArrowRight", PG.t("laberinto.derecha"), "→")));
 
       /* Añade una casilla contigua, o recorta si el camino ya pasaba por ella */
       const dar = (camino, i) => {

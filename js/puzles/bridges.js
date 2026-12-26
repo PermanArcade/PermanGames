@@ -87,18 +87,9 @@
 
   PG.registrarTipo({
     id: "bridges",
-    nombre: "Bridges",
-    descripcion: "Une todas las islas con puentes que no se crucen.",
     color: "#00a3b8",
     icono: `<g stroke="#fff" stroke-width="3"><path d="M14 11h20M14 17h20M12 14v20M14 34h20"/></g>
       <g fill="#fff"><circle cx="13" cy="14" r="6"/><circle cx="35" cy="14" r="6"/><circle cx="13" cy="34" r="6"/><circle cx="35" cy="34" r="6"/></g>`,
-    reglas: [
-      "El número de cada isla indica cuántos puentes salen de ella.",
-      "Los puentes son rectos, no se cruzan y puede haber uno o dos entre dos islas.",
-      "Todas las islas deben quedar conectadas entre sí.",
-      "Arrastra de una isla a otra, o toca el hueco entre ellas. Repite para poner dos puentes y otra vez para quitarlos.",
-      "Con el teclado: flechas para moverte y Mayús + flecha para construir."
-    ],
 
     estadoInicial: (datos) => ({ puentes: leer(datos).uniones.map(() => 0) }),
 
@@ -110,7 +101,7 @@
     aviso(datos, { puentes }) {
       const m = leer(datos);
       return numerosBien(m, puentes) && !conectadas(m, puentes)
-        ? "Los números cuadran, pero hay islas aisladas del resto." : "";
+        ? PG.t("bridges.aisladas") : "";
     },
 
     comprobar(datos, { puentes }) {
@@ -157,7 +148,7 @@
         svg("text", { x: x(isla.c), y: y(isla.f), dy: ".36em" }, String(isla.n))));
       const lienzo = svg("svg", {
         class: "bri-lienzo", viewBox: `0 0 ${m.cols * T} ${m.filas * T}`,
-        role: "img", "aria-label": `Bridges con ${m.islas.length} islas`
+        role: "img", "aria-label": PG.t("bridges.tablero", m.islas.length)
       }, guias, fantasma, lineas, nodos);
       ctx.tablero.append(lienzo);
 
@@ -166,7 +157,7 @@
         const puentes = [...ctx.estado.puentes];
         if (!puentes[k] && m.uniones[k].cruces.some((c) => puentes[c])) {
           ctx.previa(ctx.estado);
-          ctx.avisar("Ahí se cruzaría con otro puente.");
+          ctx.avisar(PG.t("bridges.cruce"));
           return;
         }
         puentes[k] = (puentes[k] + 1) % 3;

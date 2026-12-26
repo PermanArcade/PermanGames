@@ -85,18 +85,9 @@
 
   PG.registrarTipo({
     id: "connect",
-    nombre: "Connect",
-    descripcion: "Une los números en orden con un solo trazo que llene el tablero.",
     color: "#e2571e",
     icono: `<path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M13 13h22v11H13v11h22"/>
       <g fill="#fff"><circle cx="13" cy="13" r="6"/><circle cx="35" cy="35" r="6"/></g>`,
-    reglas: [
-      "Sal del 1 y pasa por todos los números en orden, hasta el último.",
-      "El trazo debe recorrer todas las casillas, una sola vez cada una.",
-      "Los muros gruesos no se pueden atravesar.",
-      "Arrastra para trazar o toca una casilla en línea recta. También puedes usar las flechas.",
-      "Para retroceder, vuelve sobre tus pasos o toca cualquier punto del trazo."
-    ],
 
     estadoInicial: (datos) => ({ camino: [leer(datos).inicio] }),
 
@@ -110,7 +101,7 @@
       const m = leer(datos);
       const faltan = m.total - camino.length;
       return m.numeros[camino[camino.length - 1]] === m.ultimo && faltan
-        ? `Has llegado al final, pero ${faltan === 1 ? "queda 1 casilla" : `quedan ${faltan} casillas`} sin recorrer.` : "";
+        ? PG.t("connect.faltan", faltan) : "";
     },
 
     /* Un solo error: la posición del trazo en la que se desvía de la solución */
@@ -161,7 +152,7 @@
       });
       const lienzo = svg("svg", {
         class: "con-lienzo", viewBox: `${-M} ${-M} ${m.cols * T + 2 * M} ${m.filas * T + 2 * M}`,
-        role: "img", "aria-label": `Connect de ${m.filas} por ${m.cols} casillas, con números del 1 al ${m.ultimo}`
+        role: "img", "aria-label": PG.t("connect.tablero", m.filas, m.cols, m.ultimo)
       }, casillas, trazo, desvio, svg("path", { class: "con-muros", d: muros }), punta, fichas);
       ctx.tablero.append(lienzo);
 
@@ -186,7 +177,7 @@
         let n = alcanzado(m, camino);
         for (const j of tramo) {
           const x = m.numeros[j];
-          if (x && x !== n + 1) { mensaje = `Antes del ${x} tienes que pasar por el ${n + 1}.`; break; }
+          if (x && x !== n + 1) { mensaje = PG.t("connect.antes", x, n + 1); break; }
           if (x) n = x;
           r.push(j);
         }

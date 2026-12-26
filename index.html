@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PermanGames</title>
-  <meta name="description" content="Puzles de lógica interactivos para resolver en la web: sudoku, laberintos, nonogramas, bridges y connect.">
-  <meta name="theme-color" content="#3695e7">
+  <meta name="description" content="Interactive logic puzzles to solve right in your browser: sudoku, mazes, nonograms, bridges and connect.">
   <link rel="icon" href="recursos/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -39,14 +38,14 @@
 
   <header class="barra" id="barra"></header>
   <main id="vista" tabindex="-1">
-    <noscript><p class="panel">Necesitas activar JavaScript para jugar.</p></noscript>
+    <noscript><p class="panel">Necesitas activar JavaScript para jugar. <span lang="en">You need to turn on JavaScript to play.</span></p></noscript>
   </main>
 
-  <!-- Los tipos de puzle y los tomos se cargan solos a partir de config.js y catalogo.js -->
+  <!-- Los idiomas, los tipos de puzle y los tomos se cargan solos a partir de config.js y catalogo.js -->
   <script src="js/nucleo.js"></script>
+  <script src="js/idioma.js"></script>
   <script src="js/config.js"></script>
   <script src="datos/catalogo.js"></script>
-  <script src="datos/dificultades.js"></script>
   <script src="js/partida.js"></script>
   <script src="js/app.js"></script>
 </body>

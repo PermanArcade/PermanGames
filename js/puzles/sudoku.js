@@ -44,17 +44,10 @@
 
   PG.registrarTipo({
     id: "sudoku",
-    nombre: "Sudoku",
-    descripcion: "Completa la cuadrícula sin repetir números.",
     color: "#0a8fe6",
     icono: `<g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
       <rect x="9" y="9" width="30" height="30" rx="4"/><path d="M19 9v30M29 9v30M9 19h30M9 29h30"/></g>
       <g fill="#fff"><circle cx="14" cy="14" r="2.4"/><circle cx="24" cy="24" r="2.4"/><circle cx="34" cy="14" r="2.4"/><circle cx="14" cy="34" r="2.4"/></g>`,
-    reglas: [
-      "Rellena las casillas con números del 1 al 9.",
-      "Ningún número se repite en la misma fila, columna o caja de 3×3.",
-      "Elige una casilla y pulsa un número. Con el teclado: flechas, 1 a 9, Supr para borrar y N para las notas."
-    ],
 
     estadoInicial: (datos) => ({ valores: leerPistas(datos), notas: TODAS.map(() => []) }),
     resuelto: (_, { valores }) => valores.every(Boolean) && conflictos(valores).length === 0,
@@ -86,11 +79,11 @@
 
       const teclas = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) =>
         el("button", { class: "boton", type: "button", onclick: () => poner(n) }, String(n)));
-      const bNotas = el("button", { class: "boton", type: "button", "aria-pressed": "false", onclick: alternarNotas }, "Notas");
+      const bNotas = el("button", { class: "boton", type: "button", "aria-pressed": "false", onclick: alternarNotas }, PG.t("sudoku.notas"));
       ctx.controles.append(
         el("div", { class: "sdk-teclas" }, teclas),
         el("div", { class: "fila-botones" }, bNotas,
-          el("button", { class: "boton", type: "button", onclick: () => poner(0) }, "Borrar")));
+          el("button", { class: "boton", type: "button", onclick: () => poner(0) }, PG.t("sudoku.borrar"))));
 
       function alternarNotas() {
         conNotas = !conNotas;
@@ -127,7 +120,7 @@
             c.classList.toggle("igual", activo >= 0 && i !== activo && v > 0 && v === valores[activo]);
             c.classList.toggle("mal", choques.has(i) || errores.has(i));
             c.setAttribute("aria-selected", i === activo);
-            c.setAttribute("aria-label", `Fila ${fila(i) + 1}, columna ${col(i) + 1}: ${v || "vacía"}`);
+            c.setAttribute("aria-label", PG.t("sudoku.casilla", fila(i) + 1, col(i) + 1, v));
             if (v) c.replaceChildren(String(v));
             else c.replaceChildren(...(notas[i].length
               ? [el("span", { class: "sdk-notas" }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) =>

@@ -80,7 +80,13 @@ body[data-vista="partida"] .burbuja { display: none; }
 /* ---------- Estructura ---------- */
 .barra, main { width: min(100% - 2rem, 1040px); margin-inline: auto; }
 main { padding-block: 1.25rem 12vh; }
-.barra { padding-top: 1.1rem; }
+.barra { display: flex; align-items: center; gap: 1rem; min-height: 44px; margin-top: .9rem; }
+.idiomas { flex: none; display: flex; margin-left: auto; }
+.idiomas .boton { min-width: 46px; padding-inline: .6rem; border-radius: 0; }
+.idiomas .boton:first-child { border-radius: 12px 0 0 12px; }
+.idiomas .boton:last-child { border-radius: 0 12px 12px 0; }
+.idiomas .boton + .boton { border-left: 0; }
+.idiomas .boton:focus-visible { z-index: 1; }
 .barra ol { display: flex; flex-wrap: wrap; gap: .1rem .5rem; }
 .barra li + li::before { content: "›"; margin-right: .5rem; }
 .barra a { color: var(--tinta); font-weight: 700; text-decoration: none; }
@@ -119,7 +125,7 @@ main { padding-block: 1.25rem 12vh; }
 /* ---------- Portada ---------- */
 .portada {
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-  padding-block: clamp(1.2rem, 4vh, 3rem) clamp(1.2rem, 4vh, 2.5rem);
+  padding-block: clamp(0rem, 1.5vh, 2rem) clamp(1.2rem, 4vh, 2.5rem);
 }
 .marca {
   font-size: clamp(2.7rem, 8.5vw, 5.2rem); line-height: 1.05; letter-spacing: -.035em;

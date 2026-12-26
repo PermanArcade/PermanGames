@@ -86,19 +86,11 @@
 
   PG.registrarTipo({
     id: "nonograma",
-    nombre: "Nonograma",
-    descripcion: "Pinta casillas siguiendo los números y descubre el dibujo.",
     color: "#f0a500",
     icono: `<g fill="#fff"><rect x="19" y="9" width="9" height="9" rx="2"/><rect x="9" y="19" width="9" height="9" rx="2"/>
       <rect x="19" y="19" width="9" height="9" rx="2"/><rect x="29" y="19" width="9" height="9" rx="2"/><rect x="9" y="29" width="9" height="9" rx="2"/>
       <rect x="29" y="29" width="9" height="9" rx="2"/></g><g fill="#fff" opacity=".35"><rect x="9" y="9" width="9" height="9" rx="2"/>
       <rect x="29" y="9" width="9" height="9" rx="2"/><rect x="19" y="29" width="9" height="9" rx="2"/></g>`,
-    reglas: [
-      "Cada número indica cuántas casillas seguidas hay que pintar en esa fila o columna, en orden.",
-      "Entre dos grupos hay al menos una casilla vacía.",
-      "Arrastra para pintar varias. Usa «Marcar ×», o el botón derecho, para señalar las vacías.",
-      "Con el teclado: flechas, espacio para pintar y X para marcar."
-    ],
 
     estadoInicial: ({ dibujo }) => ({ celdas: Array(dibujo.length * dibujo[0].length).fill(0) }),
 
@@ -140,13 +132,13 @@
         });
       });
       const rejilla = el("div", {
-        class: "non-rejilla", role: "grid", "aria-label": `Nonograma de ${n.filas} por ${n.cols}`,
+        class: "non-rejilla", role: "grid", "aria-label": PG.t("nonograma.tablero", n.filas, n.cols),
         style: `--cols:${n.cols};--filas:${n.filas};--pistas-f:${largo(n.pistasF)};--pistas-c:${largo(n.pistasC)}`
       }, el("div", {}), cabC, n.idxFilas.map((idx, f) => [cabF[f], ...idx.map((i) => celdas[i])]).flat());
       ctx.tablero.append(rejilla);
 
-      const bPintar = el("button", { class: "boton", type: "button", "aria-pressed": "true", onclick: () => modo(false) }, "Pintar");
-      const bMarcar = el("button", { class: "boton", type: "button", "aria-pressed": "false", onclick: () => modo(true) }, "Marcar ×");
+      const bPintar = el("button", { class: "boton", type: "button", "aria-pressed": "true", onclick: () => modo(false) }, PG.t("nonograma.pintar"));
+      const bMarcar = el("button", { class: "boton", type: "button", "aria-pressed": "false", onclick: () => modo(true) }, PG.t("nonograma.marcar"));
       ctx.controles.append(el("div", { class: "fila-botones" }, bPintar, bMarcar));
       function modo(m) {
         marcar = m;
@@ -187,7 +179,6 @@
       rejilla.addEventListener("pointerup", soltar);
       rejilla.addEventListener("pointercancel", soltar);
 
-      const NOMBRES = ["sin tocar", "pintada", "marcada como vacía"];
       return {
         pintar({ celdas: v }, errores) {
           celdas.forEach((nodo, i) => {
@@ -195,7 +186,7 @@
             nodo.classList.toggle("marcada", v[i] === 2 && !ctx.terminada);
             nodo.classList.toggle("mal", errores.has(i));
             nodo.classList.toggle("cursor", i === cursor && !ctx.terminada);
-            nodo.setAttribute("aria-label", `Fila ${Math.floor(i / n.cols) + 1}, columna ${(i % n.cols) + 1}: ${NOMBRES[v[i]]}`);
+            nodo.setAttribute("aria-label", PG.t("nonograma.casilla", Math.floor(i / n.cols) + 1, (i % n.cols) + 1, v[i]));
           });
           const lista = (idx, p) => contar(idx.map((i) => v[i])).join() === p.join();
           cabF.forEach((nodo, k) => nodo.classList.toggle("lista", lista(n.idxFilas[k], n.pistasF[k])));

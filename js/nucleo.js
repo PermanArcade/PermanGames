@@ -12,15 +12,22 @@
   const PG = window.PermanGames = {
     config: null,
     catalogo: {},
-    dificultades: {},
     tipos,
 
     configurar(config) { PG.config = config; },
     definirCatalogo(catalogo) { PG.catalogo = catalogo; },
-    definirDificultades(dificultades) { PG.dificultades = dificultades; },
 
-    /* Lo llama cada js/puzles/<id>.js */
-    registrarTipo(tipo) { tipos.set(tipo.id, tipo); },
+    /* Lo llama cada js/puzles/<id>.js. El nombre, la descripción y las reglas
+       salen de idiomas/<idioma>.js, salvo que el propio tipo los defina. */
+    registrarTipo(tipo) {
+      for (const campo of ["nombre", "descripcion", "reglas"]) {
+        const propio = tipo[campo];
+        Object.defineProperty(tipo, campo, {
+          get: () => PG.texto(propio) || PG.textoTipo(tipo.id, campo) || (campo === "reglas" ? [] : tipo.id)
+        });
+      }
+      tipos.set(tipo.id, tipo);
+    },
 
     /* Lo llama cada datos/<tipo>/<dificultad>-<tomo>.js */
     registrarTomo(t) { tomos.set(claveTomo(t.tipo, t.dificultad, t.tomo), t.puzles); },
@@ -28,11 +35,6 @@
     /* Lista con el número de puzles de cada tomo publicado */
     tomosDe(tipo, dificultad) {
       return (PG.catalogo[tipo] && PG.catalogo[tipo][dificultad]) || [];
-    },
-
-    /* { resumen, medidas } de una dificultad, o null si no está descrita */
-    infoDificultad(tipo, dificultad) {
-      return (PG.dificultades[tipo] && PG.dificultades[tipo][dificultad]) || null;
     },
 
     /* Se usan etiquetas <script> en vez de fetch() o módulos para que la web
@@ -55,12 +57,14 @@
     },
 
     async cargarTipos({ estilos = true } = {}) {
+      const idiomas = PG.iniciarIdioma();
       if (estilos) {
         for (const id of PG.config.tipos) {
           document.head.append(PG.el("link", { rel: "stylesheet", href: `css/puzles/${id}.css` }));
         }
       }
       await Promise.all(PG.config.tipos.map((id) => PG.cargarScript(`js/puzles/${id}.js`)));
+      await idiomas;
     },
 
     async cargarTomo(tipo, dificultad, tomo) {

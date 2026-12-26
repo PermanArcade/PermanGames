@@ -7,9 +7,9 @@
     facil: []         → "Próximamente"
 */
 PermanGames.definirCatalogo({
-  sudoku:    { facil: [1], medio: [], dificil: [], experto: [], maestro: [] },
+  sudoku:    { facil: [4], medio: [], dificil: [], experto: [], maestro: [] },
   laberinto: { facil: [1], medio: [], dificil: [], experto: [], maestro: [] },
-  nonograma: { facil: [2], medio: [], dificil: [], experto: [], maestro: [] },
+  nonograma: { facil: [4], medio: [2], dificil: [], experto: [], maestro: [] },
   bridges:   { facil: [1], medio: [], dificil: [], experto: [], maestro: [] },
-  connect:   { facil: [1], medio: [], dificil: [], experto: [], maestro: [] }
+  connect:   { facil: [21], medio: [], dificil: [], experto: [], maestro: [] }
 });

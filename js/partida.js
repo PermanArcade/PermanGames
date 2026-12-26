@@ -7,11 +7,16 @@
   "use strict";
 
   const PG = window.PermanGames;
-  const { el } = PG;
+  const { el, t } = PG;
+  let ultima = null; // última partida desmontada, para seguir igual al cambiar de idioma
 
-  PG.montarPartida = function ({ raiz, tipo, datos, clave, siguiente, volver }) {
-    const huella = resumir(JSON.stringify(datos));
-    let guardado = PG.almacen.leer(clave);
+  PG.montarPartida = function ({ raiz, tipo, datos, clave, siguiente, volver, retomar }) {
+    // El título no afecta al juego: la huella usa solo el del idioma principal,
+    // así traducirlo no borra el progreso de nadie.
+    const huella = resumir(JSON.stringify(datos.titulo && typeof datos.titulo === "object"
+      ? { ...datos, titulo: datos.titulo[PG.config.idiomas[0].id] } : datos));
+    const previa = retomar && ultima && ultima.clave === clave ? ultima : null;
+    let guardado = previa || PG.almacen.leer(clave);
     // Si el puzle se ha modificado desde la última visita, el progreso ya no sirve.
     if (guardado && guardado.huella !== huella) guardado = null;
 
@@ -19,20 +24,20 @@
     let segundos = guardado ? guardado.segundos : 0;
     let completado = Boolean(guardado && guardado.completado);
     let terminada = tipo.resuelto(datos, estado);
-    let pasado = [];
-    let futuro = [];
+    let pasado = previa ? previa.pasado : [];
+    let futuro = previa ? previa.futuro : [];
     let errores = new Set(); // marcados por la última comprobación
 
     const tablero = el("div", { class: `tablero tablero-${tipo.id}` });
     const controles = el("div", { class: "controles" });
-    const reloj = el("span", { class: "reloj", role: "timer", "aria-label": "Tiempo" });
+    const reloj = el("span", { class: "reloj", role: "timer", "aria-label": t("tiempo") });
     const aviso = el("p", { class: "aviso", role: "status" });
     const final = el("div", { class: "final" });
-    const bDeshacer = el("button", { class: "boton", type: "button", onclick: deshacer }, "Deshacer");
-    const bRehacer = el("button", { class: "boton", type: "button", onclick: rehacer }, "Rehacer");
+    const bDeshacer = el("button", { class: "boton", type: "button", onclick: deshacer }, t("deshacer"));
+    const bRehacer = el("button", { class: "boton", type: "button", onclick: rehacer }, t("rehacer"));
     const bComprobar = tipo.comprobar
-      ? el("button", { class: "boton", type: "button", onclick: comprobar }, "Comprobar") : null;
-    const bReiniciar = el("button", { class: "boton", type: "button", onclick: reiniciar }, "Reiniciar");
+      ? el("button", { class: "boton", type: "button", onclick: comprobar }, t("comprobar")) : null;
+    const bReiniciar = el("button", { class: "boton", type: "button", onclick: reiniciar }, t("reiniciar"));
 
     raiz.append(
       el("div", { class: "panel zona-tablero" }, tablero),
@@ -41,7 +46,7 @@
         aviso, final, controles,
         el("div", { class: "acciones" }, bDeshacer, bRehacer, bComprobar, bReiniciar),
         el("details", { class: "reglas", open: window.matchMedia("(min-width: 860px)").matches },
-          el("summary", {}, "Cómo se juega"),
+          el("summary", {}, t("comoSeJuega")),
           el("ul", {}, tipo.reglas.map((r) => el("li", {}, r))))));
 
     /* Lo que recibe cada tipo de puzle en montar(ctx) */
@@ -89,9 +94,9 @@
       final.replaceChildren();
       if (terminada) {
         tablero.classList.remove("celebra");
-        aviso.textContent = `¡Resuelto en ${formato(segundos)}!` + (datos.titulo ? ` Era: ${datos.titulo}.` : "");
+        aviso.textContent = t("resuelto", formato(segundos)) + (datos.titulo ? ` ${t("era", PG.texto(datos.titulo))}` : "");
         final.append(el("a", { class: "boton principal", href: siguiente || volver },
-          siguiente ? "Siguiente puzle" : "Volver al tomo"));
+          t(siguiente ? "siguiente" : "volver")));
       } else {
         aviso.textContent = (tipo.aviso && tipo.aviso(datos, estado)) || "";
       }
@@ -119,9 +124,7 @@
     function comprobar() {
       errores = new Set(tipo.comprobar(datos, estado));
       vista.pintar(estado, errores);
-      aviso.textContent = errores.size === 0 ? "Vas bien: no hay errores."
-        : errores.size === 1 ? "Hay 1 error, marcado en rojo."
-        : `Hay ${errores.size} errores, marcados en rojo.`;
+      aviso.textContent = t("errores", errores.size);
     }
 
     function guardar() {
@@ -131,9 +134,9 @@
 
     function alPulsarTecla(e) {
       if ((e.ctrlKey || e.metaKey) && !e.altKey) {
-        const t = e.key.toLowerCase();
-        if (t === "z" && !e.shiftKey) { e.preventDefault(); deshacer(); }
-        else if (t === "y" || (t === "z" && e.shiftKey)) { e.preventDefault(); rehacer(); }
+        const letra = e.key.toLowerCase();
+        if (letra === "z" && !e.shiftKey) { e.preventDefault(); deshacer(); }
+        else if (letra === "y" || (letra === "z" && e.shiftKey)) { e.preventDefault(); rehacer(); }
         return;
       }
       if (e.altKey || terminada || !vista.tecla) return;
@@ -155,6 +158,7 @@
 
     return function desmontar() {
       guardar();
+      ultima = { clave, huella, estado, segundos, completado, pasado, futuro };
       clearInterval(pulso);
       document.removeEventListener("keydown", alPulsarTecla);
       window.removeEventListener("pagehide", guardar);
